@@ -4,7 +4,7 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/add_to_docs_board.yml':
-        - 'actions/add-to-project@v2.0.0'
+        - 'actions/add-to-project@v2.0.1'
     '.github/workflows/build-previews.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/github-script@v9.0.0'
@@ -56,9 +56,9 @@ workflows:
     '.github/workflows/welcome.yml':
         - 'actions/github-script@v9.0.0'
 dependencies:
-    'actions/add-to-project@v2.0.0':
-        ref: 'v2.0.0'
-        commit: 'sha1-5afcf98fcd03f1c2f92c3c83f58ae24323cc57fd'
+    'actions/add-to-project@v2.0.1':
+        ref: 'v2.0.1'
+        commit: 'sha1-f2c1f1fa649a891be84948ea89b5dfba1526ef05'
         owner_id: 44036562
         repo_id: 454132203
     'actions/checkout@v7.0.1':
