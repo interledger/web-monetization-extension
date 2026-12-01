@@ -21,7 +21,7 @@ workflows:
         - 'actions/setup-node@v7.1.0'
         - 'actions/upload-artifact@v7.0.2'
         - 'pnpm/action-setup@v6.1.1'
-        - 'streetsidesoftware/cspell-action@v9.2.0'
+        - 'streetsidesoftware/cspell-action@v9.3.0'
     '.github/workflows/codeql-analysis.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/codeql-action@v4.39.3'
@@ -121,8 +121,8 @@ dependencies:
         commit: 'sha1-efb35369e0ad2afab669f228072c1b0d510eae64'
         owner_id: 2242
         repo_id: 204253808
-    'streetsidesoftware/cspell-action@v9.2.0':
-        ref: 'v9.2.0'
-        commit: 'sha1-ce1816e4ce36532956ac6e983737392774b6e169'
+    'streetsidesoftware/cspell-action@v9.3.0':
+        ref: 'v9.3.0'
+        commit: 'sha1-6775881c37fa4d293f36b318316d59d03c839b39'
         owner_id: 50543896
         repo_id: 243818802
