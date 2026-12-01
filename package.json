@@ -24,7 +24,7 @@
     "test:e2e:wdio": "wdio run tests/wdio/wdio.conf.ts"
   },
   "dependencies": {
-    "@interledger/open-payments": "^7.4.0",
+    "@interledger/open-payments": "^7.4.1",
     "@noble/ed25519": "^3.2.0",
     "@noble/hashes": "^2.4.0",
     "awilix": "^13.0.5",
