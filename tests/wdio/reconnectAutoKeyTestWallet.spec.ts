@@ -25,7 +25,7 @@ const API_URL_ORIGIN = 'https://api-wallet.interledger-test.dev';
 describe('Reconnect to test wallet with automatic key addition', () => {
   let main: string;
   let initScripts: { remove: () => Promise<void> }[] = [];
-  // Set while the key is on the wallet, so a failed run still revokes it.
+  // Set once the key may be on the wallet, so a failed run still revokes it.
   let addedKeyId: string | undefined;
 
   before(async () => {
@@ -35,10 +35,12 @@ describe('Reconnect to test wallet with automatic key addition', () => {
   });
 
   after(async () => {
-    const { keys } = await getJWKS(walletAddressUrl);
-    if (addedKeyId && keys.some((key) => key.kid === addedKeyId)) {
-      await browser.switchToWindow(main);
-      await revoke(addedKeyId);
+    if (addedKeyId) {
+      const { keys } = await getJWKS(walletAddressUrl);
+      if (keys.some((key) => key.kid === addedKeyId)) {
+        await browser.switchToWindow(main);
+        await revoke(addedKeyId);
+      }
     }
     for (const script of initScripts) {
       await script.remove();
@@ -108,6 +110,7 @@ describe('Reconnect to test wallet with automatic key addition', () => {
     if (!keyId) {
       throw new Error('no keyId in storage');
     }
+    addedKeyId = keyId;
 
     await switchToUrl((url) => url.startsWith(KEYS_PAGE_URL));
     const tab = await browser.getWindowHandle();
@@ -118,7 +121,6 @@ describe('Reconnect to test wallet with automatic key addition', () => {
       },
       { timeout: 20_000 },
     );
-    addedKeyId = keyId;
 
     const jwks = await getJWKS(walletAddressUrl);
     expect(jwks.keys.length).toBeGreaterThan(0);
