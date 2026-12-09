@@ -158,14 +158,16 @@ export const fillConnectForm = async (walletAddressUrl: string) => {
   return connect;
 };
 
-export const waitForPostConnect = async () => {
+export const waitForPostConnect = async (
+  titleKey = 'postConnect_connect_success_title',
+) => {
   await browser.waitUntil(
     async () =>
       (await browser.getUrl()).endsWith('/pages/app/index.html#/post-connect'),
     { timeout: 20_000 },
   );
   await expect($('[data-testid="post-connect-result"]')).toHaveText(
-    await t('postConnect_connect_success_title'),
+    await t(titleKey),
     { wait: 20_000 },
   );
 };
