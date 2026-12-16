@@ -138,6 +138,7 @@ export const loginToTestWallet = async () => {
 export const fillConnectForm = async (
   walletAddressUrl: string,
   recurring = false,
+  budget = DEFAULT_BUDGET,
 ) => {
   // Retyping the remembered address resets the connect form.
   const address = await $('#connectWalletAddressUrl');
@@ -150,9 +151,9 @@ export const fillConnectForm = async (
   const connect = `button*=${await t('connectWallet_connect_action')}`;
   await $(connect).waitForEnabled();
   const amount = await $('#connectAmount');
-  await amount.setValue(DEFAULT_BUDGET.toString());
+  await amount.setValue(budget.toString());
   await browser.keys('Tab');
-  await expect(amount).toHaveValue(DEFAULT_BUDGET.toFixed(2));
+  await expect(amount).toHaveValue(budget.toFixed(2));
   const toggle = await $('#connectRecurring');
   if ((await toggle.isSelected()) !== recurring) {
     await browser.execute((el) => el.click(), toggle);
@@ -178,14 +179,22 @@ export const waitForPostConnect = async (
 };
 
 // Needs the popup as the current window.
-export const connectWallet = async (main: string, recurring = false) => {
+export const connectWallet = async (
+  main: string,
+  recurring = false,
+  budget = DEFAULT_BUDGET,
+) => {
   await setStorage({
     keyId: process.env.TEST_WALLET_KEY_ID,
     privateKey: process.env.TEST_WALLET_PRIVATE_KEY,
     publicKey: process.env.TEST_WALLET_PUBLIC_KEY,
   });
   await click(
-    await fillConnectForm(process.env.TEST_WALLET_ADDRESS_URL, recurring),
+    await fillConnectForm(
+      process.env.TEST_WALLET_ADDRESS_URL,
+      recurring,
+      budget,
+    ),
   );
 
   await switchToUrl((url) => url.includes('interactId='));
