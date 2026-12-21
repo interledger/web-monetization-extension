@@ -8,6 +8,7 @@ import {
   connectWallet,
   DEFAULT_BUDGET,
   disconnectWallet,
+  expectDisplayed,
   getStorage,
   goToHome,
   inWindow,
@@ -70,9 +71,6 @@ describe('edit wallet budget', () => {
     browser.url(
       `${process.env.EXTENSION_BASE_URL}/popup/index.html#/settings/budget`,
     );
-
-  const expectDisplayed = (el: ChainablePromiseElement, displayed: boolean) =>
-    displayed ? expect(el).toBeDisplayed() : expect(el).not.toBeDisplayed();
 
   const expectSelected = (el: ChainablePromiseElement, selected: boolean) =>
     selected ? expect(el).toBeSelected() : expect(el).not.toBeSelected();
