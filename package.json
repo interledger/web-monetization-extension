@@ -80,7 +80,7 @@
     "tinyspy": "^4.0.6",
     "totp-generator": "^2.0.1",
     "typescript": "npm:typescript@^6.0.3",
-    "typescript7": "npm:typescript@^7.0.2",
+    "typescript7": "npm:typescript@^7.1.2",
     "vitest": "^4.1.12",
     "webdriverio": "^10.2.0"
   },
