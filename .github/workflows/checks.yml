@@ -63,7 +63,7 @@ jobs:
       - run: pnpm typecheck
         if: always()
       - name: Check spelling
-        uses: streetsidesoftware/cspell-action@v9.2.0
+        uses: streetsidesoftware/cspell-action@v9.3.0
         if: always()
 
   test:
